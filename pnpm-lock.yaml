@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@prisma/client':
-        specifier: 5.17.0
+        specifier: ^5.17.0
         version: 5.17.0(prisma@5.17.0)
       dayjs:
         specifier: ^1.11.12

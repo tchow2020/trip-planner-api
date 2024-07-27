@@ -18,9 +18,11 @@ link to set the default version of tsconfig to Microsoft standards: https://gith
 
 pnpm i prisma -D
 
+pnpm prisma generate
+
 pnpm prisma migrate dev
 
-pnpm prisma generate
+pnpm prisma init --datasource-provider SQLite - to run prism with SQLite
 
 pnpm prisma studio - to browse a prism visual localhost
 

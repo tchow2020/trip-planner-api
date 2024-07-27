@@ -18,7 +18,7 @@
     "typescript": "^5.5.4"
   },
   "dependencies": {
-    "@prisma/client": "5.17.0",
+    "@prisma/client": "^5.17.0",
     "dayjs": "^1.11.12",
     "fastify": "^4.28.1",
     "fastify-type-provider-zod": "^2.0.0",

@@ -21,21 +21,30 @@ export async function createTrip(app: FastifyInstance) {
 			},
 		},
 		async (request) => {
-			const { destination, ends_at, starts_at } = request.body
+			const { destination, ends_at, starts_at, owner_name, owner_email } =
+				request.body
 
 			if (dayjs(starts_at).isBefore(new Date())) {
+				console.error('Entrou no início')
 				throw new Error('Invalid trip start date')
 			}
 
 			if (dayjs(ends_at).isBefore(new Date())) {
+				console.error('Entrou no final')
 				throw new Error('Invalid trip end date')
 			}
 
 			const trip = await prisma.trip.create({
 				data: {
 					destination,
-					ends_at,
 					starts_at,
+					ends_at,
+					partipants: {
+						create: {
+							name: owner_name,
+							email: owner_email,
+						},
+					},
 				},
 			})
 

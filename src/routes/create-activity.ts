@@ -17,13 +17,12 @@ export async function createActivity(app: FastifyInstance) {
 				body: z.object({
 					title: z.string().min(4),
 					occurs_at: z.coerce.date(),
-					ends_at: z.coerce.date(),
 				}),
 			},
 		},
 		async (request) => {
 			const { tripId } = request.params
-			const { title, occurs_at, ends_at } = request.body
+			const { title, occurs_at } = request.body
 
 			const trip = await prisma.trip.findUnique({
 				where: {
@@ -39,7 +38,7 @@ export async function createActivity(app: FastifyInstance) {
 				throw new Error('Invalid activity date start!')
 			}
 
-			if (dayjs(ends_at).isAfter(trip.ends_at)) {
+			if (dayjs(occurs_at).isAfter(trip.ends_at)) {
 				throw new Error('Invalid activity date end!')
 			}
 
@@ -47,7 +46,6 @@ export async function createActivity(app: FastifyInstance) {
 				data: {
 					title,
 					occurs_at,
-					ends_at,
 					tripId: tripId,
 				},
 			})

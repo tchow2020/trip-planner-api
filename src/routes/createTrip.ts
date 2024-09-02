@@ -64,7 +64,7 @@ export async function createTrip(app: FastifyInstance) {
 			const formatedStartDate = dayjs(starts_at).format('LL')
 			const formatedEndDate = dayjs(ends_at).format('LL')
 
-			const confirmationLink = `http://localhost:6666/trip/register/${trip}`
+			const confirmationLink = `http://localhost:5555/trip/register/${trip}`
 
 			const mail = await getMailClient()
 

@@ -52,7 +52,7 @@ export async function confirmTrip(app: FastifyInstance) {
 
 			await Promise.all(
 				trip.partipants.map(async (partipant) => {
-					const confirmationLink = `http://localhost:6666/participants/${partipant.id}/confirm`
+					const confirmationLink = `http://localhost:5555/participants/${partipant.id}/confirm`
 
 					const message = await mail.sendMail({
 						from: {

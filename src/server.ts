@@ -11,6 +11,7 @@ import { createLink } from './routes/create-link'
 import { createTrip } from './routes/createTrip'
 import { getActivities } from './routes/get-activities'
 import { getlinks } from './routes/get-links'
+import { getParticipants } from './routes/get-participants'
 
 const app = fastify()
 
@@ -28,6 +29,7 @@ app.register(createActivity)
 app.register(getActivities)
 app.register(createLink)
 app.register(getlinks)
+app.register(getParticipants)
 
 app.listen({ port: 6666 }).then(() => {
 	console.log('server running')

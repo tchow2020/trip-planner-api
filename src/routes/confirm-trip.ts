@@ -51,15 +51,15 @@ export async function confirmTrip(app: FastifyInstance) {
 			const mail = await getMailClient()
 
 			await Promise.all(
-				trip.partipants.map(async (partipant) => {
-					const confirmationLink = `http://localhost:5555/participants/${partipant.id}/confirm`
+				trip.partipants.map(async (participant) => {
+					const confirmationLink = `http://localhost:5555/participants/${participant.id}/confirm`
 
 					const message = await mail.sendMail({
 						from: {
 							name: 'Equipe plann.er',
 							address: 'lgmds2017@outlook.com',
 						},
-						to: partipant.email,
+						to: participant.email,
 						subject: `Confirme sua presença na viagem para ${trip.destination} em ${formatedStartDate}`,
 						html: `
 						<div style="font-family:  sans-serif; font-size: 16px; line-height: 1.6;">

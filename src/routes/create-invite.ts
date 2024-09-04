@@ -33,6 +33,16 @@ export async function createInvite(app: FastifyInstance) {
                 throw new Error('Trip not found!')
             }
 
+            const foundParticipant = await prisma.partipant.findFirst({
+                where: {
+                    email: email
+                }
+            })
+
+            if (foundParticipant) {
+                throw new Error("Invitation has already been sent to this email")
+            }
+
             const participant = await prisma.partipant.create({
                 data: {
                     email,
@@ -40,12 +50,12 @@ export async function createInvite(app: FastifyInstance) {
                 }
             })
 
-            const formatedStartDate = dayjs(trip.starts_at).format('LL')
-            const formatedEndDate = dayjs(trip.ends_at).format('LL')
+            const formattedStartDate = dayjs(trip.starts_at).format('LL')
+            const formattedEndDate = dayjs(trip.ends_at).format('LL')
 
             const mail = await getMailClient()
 
-            const confirmationLink = `http://localhost:5555/participants/${participant.id}/confirm`
+            const confirmationLink = `http://localhost:6666/participants/${participant.id}/confirm`
 
             const message = await mail.sendMail({
                 from: {
@@ -53,10 +63,10 @@ export async function createInvite(app: FastifyInstance) {
                     address: 'lgmds2017@outlook.com',
                 },
                 to: participant.email,
-                subject: `Confirme sua presença na viagem para ${trip.destination} em ${formatedStartDate}`,
+                subject: `Confirme sua presença na viagem para ${trip.destination} em ${formattedStartDate}`,
                 html: `
 						<div style="font-family:  sans-serif; font-size: 16px; line-height: 1.6;">
-								<p>Você foi convidado(a) para participar de uma viagem para <strong>${trip.destination}</strong> nas datas de <strong>${formatedStartDate}</strong> até <strong>${formatedEndDate}</strong>.</p>
+								<p>Você foi convidado(a) para participar de uma viagem para <strong>${trip.destination}</strong> nas datas de <strong>${formattedStartDate}</strong> até <strong>${formattedEndDate}</strong>.</p>
 								<p></p>
 								<p>Para confirmar sua presença na viagem, clique no link abaixo:</p>
 								<p></p>

@@ -5,6 +5,7 @@ import { prisma } from '../lib/prisma'
 import { dayjs } from '../lib/dayjs'
 import { getMailClient } from '../lib/mail'
 import nodemailer from 'nodemailer'
+import { ClientError } from '../error/client-error'
 
 export async function confirmTrip(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().get(
@@ -33,7 +34,7 @@ export async function confirmTrip(app: FastifyInstance) {
 			})
 
 			if (!trip) {
-				throw new Error('Trip not Found!')
+				throw new ClientError('Trip not Found!')
 			}
 
 			if (trip.is_confirmed) {
@@ -52,7 +53,7 @@ export async function confirmTrip(app: FastifyInstance) {
 
 			await Promise.all(
 				trip.partipants.map(async (participant) => {
-					const confirmationLink = `http://localhost:5555/participants/${participant.id}/confirm`
+					const confirmationLink = `http://localhost:6666/participants/${participant.id}/confirm`
 
 					const message = await mail.sendMail({
 						from: {

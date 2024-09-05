@@ -5,6 +5,7 @@ import nodemailer from 'nodemailer'
 import { prisma } from '../lib/prisma'
 import { dayjs } from '../lib/dayjs'
 import { getMailClient } from '../lib/mail'
+import { ClientError } from '../error/client-error'
 
 export async function createInvite(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().post(
@@ -30,7 +31,7 @@ export async function createInvite(app: FastifyInstance) {
             })
 
             if (!trip) {
-                throw new Error('Trip not found!')
+                throw new ClientError('Trip not found!')
             }
 
             const foundParticipant = await prisma.partipant.findFirst({
@@ -40,7 +41,7 @@ export async function createInvite(app: FastifyInstance) {
             })
 
             if (foundParticipant) {
-                throw new Error("Invitation has already been sent to this email")
+                throw new ClientError("Invitation has already been sent to this email")
             }
 
             const participant = await prisma.partipant.create({

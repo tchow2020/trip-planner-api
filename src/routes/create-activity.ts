@@ -5,6 +5,7 @@ import { prisma } from '../lib/prisma'
 import { getMailClient } from '../lib/mail'
 import { z } from 'zod'
 import { dayjs } from '../lib/dayjs'
+import { ClientError } from '../error/client-error'
 
 export async function createActivity(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
@@ -31,15 +32,15 @@ export async function createActivity(app: FastifyInstance) {
 			})
 
 			if (!trip) {
-				throw new Error('Trip not found!')
+				throw new ClientError('Trip not found!')
 			}
 
 			if (dayjs(occurs_at).isBefore(trip.starts_at)) {
-				throw new Error('Invalid activity date start!')
+				throw new ClientError('Invalid activity date start!')
 			}
 
 			if (dayjs(occurs_at).isAfter(trip.ends_at)) {
-				throw new Error('Invalid activity date end!')
+				throw new ClientError('Invalid activity date end!')
 			}
 
 			const activity = await prisma.activity.create({

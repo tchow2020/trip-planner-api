@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import { z } from 'zod'
 import { prisma } from '../lib/prisma'
+import { ClientError } from '../error/client-error'
 
 export async function createLink(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
@@ -19,7 +20,7 @@ export async function createLink(app: FastifyInstance) {
 		},
 		async (request) => {
 			const { tripId } = request.params
-            const {title, url} = request.body
+			const { title, url } = request.body
 
 			const trip = await prisma.trip.findUnique({
 				where: {
@@ -28,7 +29,7 @@ export async function createLink(app: FastifyInstance) {
 			})
 
 			if (!trip) {
-				throw new Error('Trip not found!')
+				throw new ClientError('Trip not found!')
 			}
 
 			const link = await prisma.link.create({

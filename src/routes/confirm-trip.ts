@@ -6,6 +6,7 @@ import { dayjs } from '../lib/dayjs'
 import { getMailClient } from '../lib/mail'
 import nodemailer from 'nodemailer'
 import { ClientError } from '../error/client-error'
+import { env } from '../env'
 
 export async function confirmTrip(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().get(
@@ -38,7 +39,7 @@ export async function confirmTrip(app: FastifyInstance) {
 			}
 
 			if (trip.is_confirmed) {
-				return reply.redirect(`http://localhost:3000/trips/${tripId}`) //Deve redirecionar para o front em caso da viagem já ter sido confirmada!
+				return reply.redirect(`${env.WEB_BASE_URL}/trips/${tripId}`) //Deve redirecionar para o front em caso da viagem já ter sido confirmada!
 			}
 
 			await prisma.trip.update({
@@ -53,7 +54,7 @@ export async function confirmTrip(app: FastifyInstance) {
 
 			await Promise.all(
 				trip.partipants.map(async (participant) => {
-					const confirmationLink = `http://localhost:6666/participants/${participant.id}/confirm`
+					const confirmationLink = `${env.API_BASE_URL}/participants/${participant.id}/confirm`
 
 					const message = await mail.sendMail({
 						from: {
@@ -80,7 +81,7 @@ export async function confirmTrip(app: FastifyInstance) {
 				}),
 			)
 
-			return reply.redirect(`http://localhost:3000/trips/${tripId}`) //Deve redirecionar para o front em caso da viagem já ter sido confirmada!
+			return reply.redirect(`${env.WEB_BASE_URL}/trips/${tripId}`) //Deve redirecionar para o front em caso da viagem já ter sido confirmada!
 		},
 	)
 }

@@ -6,6 +6,7 @@ import { getMailClient } from '../lib/mail'
 import { z } from 'zod'
 import { dayjs } from '../lib/dayjs'
 import { ClientError } from '../error/client-error'
+import { env } from '../env'
 
 export async function createTrip(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
@@ -14,11 +15,11 @@ export async function createTrip(app: FastifyInstance) {
 			schema: {
 				body: z.object({
 					destination: z.string({ required_error: 'Field destination is required' }).min(4),
-					starts_at: z.coerce.date(),
-					ends_at: z.coerce.date(),
-					owner_name: z.string(),
-					owner_email: z.string().email(),
-					emails_to_invite: z.array(z.string().email()),
+					starts_at: z.coerce.date({ required_error: 'Field starts_at is required' }),
+					ends_at: z.coerce.date({ required_error: 'Field ends_at is required' }),
+					owner_name: z.string({ required_error: 'Field owner_name is required' }),
+					owner_email: z.string({ required_error: 'Field owner_email is required' }).email(),
+					emails_to_invite: z.array(z.string({ required_error: 'Field emails_to_invite is required' }).email()),
 				}),
 			},
 		},
@@ -65,7 +66,7 @@ export async function createTrip(app: FastifyInstance) {
 			const formatedStartDate = dayjs(starts_at).format('LL')
 			const formatedEndDate = dayjs(ends_at).format('LL')
 
-			const confirmationLink = `http://localhost:6666/trip/register/${trip}`
+			const confirmationLink = `${env.API_BASE_URL}/trip/register/${trip}`
 
 			const mail = await getMailClient()
 
